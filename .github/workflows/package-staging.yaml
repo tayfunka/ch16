@@ -37,10 +37,14 @@ jobs:
         env: 
           BUILD_ID: ${{ github.workflow_ref }}
           COMMIT_SHA: ${{ github.sha	}}
+          COMPOSE_PARALLEL_LIMIT: 1
       - name: push-staging
         working-directory: cicd
         run: ./tag-push.ps1 -From build -To staging
         shell: pwsh
+      - name: docker daemon log
+        if: failure()
+        run: sudo journalctl -u docker --no-pager | grep -iE 'denied|unauthorized|error' | tail -50
     permissions:
       contents: read
       packages: write
