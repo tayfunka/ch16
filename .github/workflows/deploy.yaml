@@ -31,11 +31,14 @@ jobs:
         uses: AbsaOSS/k3d-action@v2
         with:
           cluster-name: ch16
+          k3d-version: v5.8.3
           args: >-
             --agents 1
             -p "8016:8016@agent:0:direct"
             --no-lb
-            --k3s-arg "--no-deploy=traefik,servicelb,metrics-server@server:*"
+            --k3s-arg "--disable=traefik@server:*"
+            --k3s-arg "--disable=servicelb@server:*"
+            --k3s-arg "--disable=metrics-server@server:*"
       - name: set-context
         run: |
           kubectl config use-context k3d-ch16
